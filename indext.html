@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Treats Chennai</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#35152f,#713052,#a94b70,#f1b978);
+ color:#38212b;
+}
+
+header{
+ background:linear-gradient(120deg,#fa4380,#ffad68);
+ color:white;
+ text-align:center;
+ padding:25px;
+}
+
+nav{
+ background:#38212b;
+ padding:12px;
+ text-align:center;
+ position:sticky;
+ top:0;
+ z-index:5;
+}
+
+button{
+ border:0;
+ background:#fa4380;
+ color:white;
+ padding:10px 15px;
+ border-radius:7px;
+ cursor:pointer;
+ margin:4px;
+}
+
+button:hover{background:#c92d68}
+nav button{background:transparent;color:white}
+
+input,select,textarea{
+ padding:11px;
+ border:1px solid #e5a7bb;
+ border-radius:7px;
+ margin:5px;
+ max-width:100%;
+}
+
+.welcome{
+ text-align:center;
+ padding:25px;
+ color:white;
+}
+
+.welcome img{
+ width:260px;
+ height:260px;
+ object-fit:cover;
+ border-radius:15px;
+}
+
+.controls{text-align:center;padding:15px}
+
+#products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:18px;
+ padding:18px;
+}
+
+.card,.panel,.cart-home{
+ background:#fff9f5;
+ border:1px solid #f4d4b7;
+ border-radius:15px;
+ box-shadow:0 8px 25px #210c2433;
+}
+
+.card{
+ overflow:hidden;
+ text-align:center;
+ padding-bottom:15px;
+}
+
+.card img{
+ width:100%;
+ height:180px;
+ object-fit:cover;
+}
+
+.price,.total{
+ font-size:20px;
+ font-weight:bold;
+ color:#e73575;
+}
+
+.panel{margin:18px;padding:18px}
+.hidden{display:none!important}
+
+.cartrow{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ border-bottom:1px solid #eee;
+ padding:10px;
+ flex-wrap:wrap;
+}
+
+.cart-home{
+ margin:10px 18px;
+ padding:16px;
+ text-align:center;
+}
+
+footer{
+ text-align:center;
+ background:#38212b;
+ color:white;
+ padding:20px;
+}
+
+@media(max-width:500px){
+ header h1{font-size:27px}
+ .welcome img{width:220px;height:220px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🎂 Sweet Treats Chennai</h1>
+<p>Fresh Cakes | Sweet Memories | Happy Moments</p>
+<p>📍 Chennai, Tamil Nadu</p>
+</header>
+
+<nav>
+<button onclick="show('shop')">🏠 Home</button>
+<button onclick="show('account')">👤 Account</button>
+<button onclick="show('admin')">⚙ Admin</button>
+</nav>
+
+<div id="shop">
+
+<div class="welcome">
+<h2>Welcome to Sweet Treats! ❤️</h2>
+<p>Every Cake Tells a Sweet Story</p>
+
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="Chocolate cake">
+
+<p>
+<a href="https://www.google.com/maps/search/?api=1&query=Sweet+Treats+Cake+Shop+Chennai+Tamil+Nadu" target="_blank">
+📍 Find Our Shop on Google Maps
+</a>
+</p>
+</div>
+
+<!-- CART ON HOME PAGE -->
+<div class="cart-home">
+<h2>🛒 Your Cart</h2>
+<p>You have <strong><span id="cartCount">0</span></strong> items in your cart.</p>
+<button onclick="show('cart')">View Cart & Checkout</button>
+</div>
+
+<div class="controls">
+<input id="search" placeholder="🔍 Search cakes..." oninput="renderCakes()">
+
+<select id="category" onchange="renderCakes()">
+<option value="All">All Cakes</option>
+<option>Chocolate</option>
+<option>Fruit</option>
+<option>Classic</option>
+<option>Special</option>
+</select>
+</div>
+
+<div id="products"></div>
+</div>
+
+<!-- CART PAGE -->
+<section class="panel hidden" id="cart">
+
+<h2>🛒 Your Shopping Cart</h2>
+
+<div id="cartItems">Your cart is empty.</div>
+
+<p class="total">Total: ₹<span id="total">0</span></p>
+
+<h2>📦 Delivery Details</h2>
+
+<input id="customerName" placeholder="Your name">
+<input id="phone" type="tel" placeholder="Phone number">
+
+<br>
+
+<textarea id="address" rows="3" style="width:95%" placeholder="Delivery address"></textarea>
+
+<br>
+
+<button onclick="placeOrder()">Place Order</button>
+<button onclick="clearCart()">Clear Cart</button>
+<button onclick="show('shop')">Continue Shopping</button>
+
+</section>
+
+<!-- ACCOUNT -->
+<section class="panel hidden" id="account">
+
+<h2>👤 Login / Signup</h2>
+
+<p>Demo only. Do not use a real password here.</p>
+
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+
+<br>
+
+<button onclick="signup()">Signup</button>
+<button onclick="login()">Login</button>
+<button onclick="logout()">Logout</button>
+
+<p id="accountMsg"></p>
+
+</section>
+
+<!-- ADMIN -->
+<section class="panel hidden" id="admin">
+
+<h2>⚙ Admin Dashboard</h2>
+
+<p>Demo Login: admin / 1234</p>
+
+<input id="adminUser" placeholder="Admin username">
+<input id="adminPass" type="password" placeholder="Admin password">
+
+<button onclick="adminLogin()">Login</button>
+
+<div id="adminArea" class="hidden">
+
+<h3>Add / Edit Cake</h3>
+
+<input id="editIndex" type="hidden">
+<input id="cakeName" placeholder="Cake name">
+
+<select id="cakeCategory">
+<option>Chocolate</option>
+<option>Fruit</option>
+<option>Classic</option>
+<option>Special</option>
+</select>
+
+<input id="cakePrice" type="number" placeholder="Price">
+<input id="cakeImage" placeholder="Image URL (optional)">
+
+<br>
+
+<button onclick="saveCake()">Save Cake</button>
+
+<div id="adminList"></div>
+
+</div>
+</section>
+
+<!-- ORDER CONFIRMATION -->
+<section class="panel hidden" id="confirmation">
+
+<h2>🎉 Thank You!</h2>
+
+<p>Your order details:</p>
+
+<div id="orderDetails"></div>
+
+<p id="orderTotal" class="total"></p>
+
+<a id="whatsappLink" href="#" target="_blank">
+📱 Send Order on WhatsApp
+</a>
+
+<br><br>
+
+<button onclick="show('shop')">Continue Shopping</button>
+
+</section>
+
+<footer>
+<h3>🎂 Sweet Treats Chennai</h3>
+<p>Thank you for visiting us ❤️</p>
+<p>© 2026 Sweet Treats</p>
+</footer>
+
+<script>
+
+// CAKE DETAILS
+const cakes=[
+["Chocolate Truffle","Chocolate",550],
+["Black Forest","Chocolate",600],
+["White Forest","Classic",580],
+["Red Velvet","Special",750],
+["Vanilla Cake","Classic",450],
+["Strawberry Cake","Fruit",550],
+["Butterscotch Cake","Classic",500],
+["Pineapple Cake","Fruit",480],
+["Mango Cake","Fruit",550],
+["Oreo Cake","Chocolate",650],
+["KitKat Cake","Chocolate",700],
+["Ferrero Rocher","Special",900],
+["Blueberry Cake","Fruit",750],
+["Rasmalai Cake","Special",800],
+["Gulab Jamun Cake","Special",750],
+["Coffee Cake","Classic",550],
+["Caramel Cake","Classic",600],
+["Rainbow Cake","Special",850],
+["Lotus Biscoff Cake","Special",950],
+["Cheesecake","Classic",700],
+["Chocolate Fudge","Chocolate",650],
+["German Chocolate","Chocolate",750],
+["Choco Lava Cake","Chocolate",400],
+["Mousse Cake","Chocolate",650],
+["Almond Cake","Classic",650],
+["Pistachio Cake","Special",850],
+["Coconut Cake","Classic",500],
+["Lemon Cake","Fruit",500],
+["Orange Cake","Fruit",500],
+["Kiwi Cake","Fruit",650],
+["Mixed Fruit Cake","Fruit",600],
+["Cherry Cake","Fruit",600],
+["Walnut Cake","Classic",650],
+["Honey Cake","Classic",450],
+["Marble Cake","Classic",500],
+["Saffron Cake","Special",900],
+["Rose Milk Cake","Special",700],
+["Matcha Cake","Special",800],
+["Birthday Special","Special",1000],
+["Wedding Special","Special",1500]
+];
+
+const photos=[
+"photo-1578985545062-69928b1d9587",
+"photo-1535141192574-5d4897c12636",
+"photo-1571115177098-24ec42ed204d",
+"photo-1586985289688-ca3cf47d3e6e",
+"photo-1557979619-445218f326b9",
+"photo-1563729784474-d77dbb933a9e",
+"photo-1602351447937-745cb720612f",
+"photo-1464349095431-e9a21285b5f3"
+];
+
+let customImages={};
+let cart={};
+let users={};
+let loggedIn="";
+
+// PAGE NAVIGATION
+function show(id){
+
+["shop","cart","account","admin","confirmation"].forEach(x=>{
+document.getElementById(x).classList.add("hidden");
+});
+
+document.getElementById(id).classList.remove("hidden");
+
+if(id==="cart")renderCart();
+if(id==="admin")renderAdmin();
+
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// DISPLAY CAKES
+function renderCakes(){
+
+let q=document.getElementById("search").value.toLowerCase();
+let cat=document.getElementById("category").value;
+
+let box=document.getElementById("products");
+
+let result=cakes.map((cake,index)=>({cake,index})).filter(x=>
+x.cake[0].toLowerCase().includes(q)&&
+(cat==="All"||x.cake[1]===cat));
+
+box.innerHTML=result.length?result.map(({cake,index})=>{
+
+let photo=customImages[index]||
+"https://images.unsplash.com/"+photos[index%photos.length]+"?auto=format&fit=crop&w=600&q=80";
+
+return `
+<div class="card">
+
+<img src="${photo}" alt="${cake[0]}">
+
+<h3>${cake[0]}</h3>
+
+<p>${cake[1]} Cake</p>
+
+<p class="price">₹${cake[2]} / KG</p>
+
+<select id="size${index}">
+<option value="0.5">Half KG</option>
+<option value="1" selected>1 KG</option>
+<option value="2">2 KG</option>
+</select>
+
+<br>
+
+<button onclick="addCart(${index})">Add to Cart 🛒</button>
+
+</div>
+`;
+
+}).join(""):"<p>No cakes found.</p>";
+
+}
+
+// ADD TO CART
+function addCart(index){
+
+let size=Number(document.getElementById("size"+index).value);
+
+let key=index+"_"+size;
+
+if(!cart[key])cart[key]={index,size,qty:0};
+
+cart[key].qty++;
+
+renderCart();
+
+}
+
+// TOTAL PRICE
+function totalAmount(){
+
+return Object.values(cart).reduce((sum,item)=>
+sum+cakes[item.index][2]*item.size*item.qty,0);
+
+}
+
+// CART DISPLAY
+function renderCart(){
+
+let keys=Object.keys(cart);
+
+let count=Object.values(cart).reduce((sum,item)=>sum+item.qty,0);
+
+document.getElementById("cartCount").textContent=count;
+
+document.getElementById("cartItems").innerHTML=keys.length?
+keys.map(key=>{
+
+let item=cart[key],cake=cakes[item.index];
+
+return `
+<div class="cartrow">
+
+<span>${cake[0]} (${item.size} KG) × ${item.qty} = ₹${cake[2]*item.size*item.qty}</span>
+
+<span>
+<button onclick="changeQty('${key}',-1)">−</button>
+
+${item.qty}
+
+<button onclick="changeQty('${key}',1)">+</button>
+</span>
+
+</div>
+`;
+
+}).join(""):"Your cart is empty.";
+
+document.getElementById("total").textContent=totalAmount();
+
+}
+
+// CHANGE QUANTITY
+function changeQty(key,n){
+
+if(!cart[key])return;
+
+cart[key].qty+=n;
+
+if(cart[key].qty<=0)delete cart[key];
+
+renderCart();
+
+}
+
+// CLEAR CART
+function clearCart(){
+
+cart={};
+
+renderCart();
+
+}
+
+// PLACE ORDER
+function placeOrder(){
+
+if(!Object.keys(cart).length){
+alert("Add a cake first!");
+return;
+}
+
+let name=document.getElementById("customerName").value.trim();
+let phone=document.getElementById("phone").value.trim();
+let address=document.getElementById("address").value.trim();
+
+if(!name||!phone||!address){
+alert("Fill in your delivery details.");
+return;
+}
+
+let details=Object.values(cart).map(item=>
+cakes[item.index][0]+" - "+item.size+" KG x "+item.qty
+).join("\n");
+
+let total=totalAmount();
+
+document.getElementById("orderDetails").innerText=
+details+"\nCustomer: "+name+
+"\nPhone: "+phone+
+"\nDelivery: "+address;
+
+document.getElementById("orderTotal").innerText="Total: ₹"+total;
+
+let message="Hello Sweet Treats Chennai! My cake order:\n"+
+details+"\nName: "+name+
+"\nPhone: "+phone+
+"\nTotal: Rs."+total+
+"\nAddress: "+address;
+
+// Replace with the shop's WhatsApp number
+document.getElementById("whatsappLink").href=
+"https://wa.me/91XXXXXXXXXX?text="+encodeURIComponent(message);
+
+cart={};
+
+renderCart();
+
+show("confirmation");
+
+}
+
+// SIGNUP
+function signup(){
+
+let u=document.getElementById("username").value.trim();
+let p=document.getElementById("password").value;
+
+if(!u||!p){
+alert("Enter username and password");
+return;
+}
+
+if(users[u]){
+alert("Username already exists");
+return;
+}
+
+users[u]=p;
+loggedIn=u;
+
+document.getElementById("accountMsg").innerText="Demo signup successful!";
+
+}
+
+// LOGIN
+function login(){
+
+let u=document.getElementById("username").value.trim();
+let p=document.getElementById("password").value;
+
+if(users[u]===p&&u){
+
+loggedIn=u;
+
+document.getElementById("accountMsg").innerText="Welcome "+u;
+
+}else{
+
+alert("Demo account not found. Sign up first.");
+
+}
+
+}
+
+// LOGOUT
+function logout(){
+
+loggedIn="";
+
+document.getElementById("accountMsg").innerText="Logged out.";
+
+}
+
+// ADMIN LOGIN
+function adminLogin(){
+
+if(
+document.getElementById("adminUser").value==="admin"&&
+document.getElementById("adminPass").value==="1234"
+){
+
+document.getElementById("adminArea").classList.remove("hidden");
+
+renderAdmin();
+
+}else{
+
+alert("Incorrect demo login.");
+
+}
+
+}
+
+// SAVE CAKE
+function saveCake(){
+
+let name=document.getElementById("cakeName").value.trim();
+let category=document.getElementById("cakeCategory").value;
+let price=Number(document.getElementById("cakePrice").value);
+let img=document.getElementById("cakeImage").value.trim();
+let edit=document.getElementById("editIndex").value;
+
+if(!name||!Number.isFinite(price)||price<=0){
+alert("Enter cake name and valid price.");
+return;
+}
+
+if(img&&!/^https?:\/\//i.test(img)){
+alert("Image must be an HTTP or HTTPS URL.");
+return;
+}
+
+if(edit===""){
+
+cakes.push([name,category,price]);
+
+if(img)customImages[cakes.length-1]=img;
+
+}else{
+
+let i=Number(edit);
+
+cakes[i]=[name,category,price];
+
+if(img)customImages[i]=img;
+else delete customImages[i];
+
+}
+
+document.getElementById("cakeName").value="";
+document.getElementById("cakePrice").value="";
+document.getElementById("cakeImage").value="";
+document.getElementById("editIndex").value="";
+
+renderCakes();
+renderAdmin();
+
+}
+
+// ADMIN LIST
+function renderAdmin(){
+
+if(document.getElementById("adminArea").classList.contains("hidden"))return;
+
+document.getElementById("adminList").innerHTML=
+"<h3>Manage Cakes</h3>"+
+cakes.map((c,i)=>`
+
+<div class="cartrow">
+
+<span>${c[0]} - ₹${c[2]}</span>
+
+<span>
+<button onclick="editCake(${i})">Edit</button>
+<button onclick="deleteCake(${i})">Delete</button>
+</span>
+
+</div>
+
+`).join("");
+
+}
+
+// EDIT CAKE
+function editCake(i){
+
+document.getElementById("editIndex").value=i;
+document.getElementById("cakeName").value=cakes[i][0];
+document.getElementById("cakeCategory").value=cakes[i][1];
+document.getElementById("cakePrice").value=cakes[i][2];
+document.getElementById("cakeImage").value=customImages[i]||"";
+
+}
+
+// DELETE CAKE
+function deleteCake(i){
+
+if(confirm("Delete this cake?")){
+
+cakes.splice(i,1);
+
+let images={};
+
+Object.keys(customImages).forEach(k=>{
+
+let old=Number(k);
+
+if(old<i)images[old]=customImages[k];
+if(old>i)images[old-1]=customImages[k];
+
+});
+
+customImages=images;
+cart={};
+
+renderCakes();
+renderCart();
+renderAdmin();
+
+}
+
+}
+
+// INITIAL LOAD
+renderCakes();
+renderCart();
+
+</script>
+
+</body>
+</html>
